@@ -7,6 +7,7 @@ from blog.post import Post
 @dataclass
 class Comment:
     """Комментарий пользователя к посту в блоге."""
+
     author: Person
     post: Post
     text: str
