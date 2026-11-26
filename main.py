@@ -3,12 +3,24 @@ from datetime import datetime
 from blog.person.name import Name
 from blog.person.person import Person
 from blog.post import Post
+from blog.comment import Comment
 
-print(
-    Post(
-        author=Person(
-            name=Name(first_name="Иван", last_name="Иванов"), registered_on=datetime.now()
-        ),
-        text="некоторый текст",
-    )
+post = Post(
+    author=Person(
+        name=Name(first_name="Иван", last_name="Иванов"),
+        registered_on=datetime.now(),
+    ),
+    text="некоторый текст",
 )
+
+comment = Comment(
+    author=Person(
+        name=Name(first_name="Мария", last_name="Петрова"),
+        registered_on=datetime.now(),
+    ),
+    post=post,
+    text="Отличный пост!",
+)
+
+print(post)
+print(comment)
