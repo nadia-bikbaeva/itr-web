@@ -55,14 +55,18 @@ class Request:
 
         return data
 
-    def json_body_field(self, field: str) -> Any:
+    def json_body_field(self, field: str) -> str:
         data = self.json_body()
 
         if field not in data:
             raise HttpException(f"No such field: {field}")
 
         value = data[field]
-        if value is None or (isinstance(value, str) and not value.strip()):
+        if value is None:
+            raise HttpException(f"Empty field: {field}")
+        if not isinstance(value, str):
+            raise HttpException(f"Field must be a string: {field}")
+        if not value.strip():
             raise HttpException(f"Empty field: {field}")
 
         return value
