@@ -4,6 +4,21 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Тесты и покрытие
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Локальная база данных
+*.sqlite
+*.sqlite3
+
+# Локальные настройки инструментов
+.qwen/
 
 # Node / Nuxt
 node_modules/
